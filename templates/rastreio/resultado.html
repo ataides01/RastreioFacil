@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}RastreioFácil | Resultado{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Dados da encomenda</h2>
+                <p class="mb-1"><strong>Codigo:</strong> {{ encomenda.codigo_rastreio }}</p>
+                <p class="mb-1"><strong>Descricao:</strong> {{ encomenda.descricao }}</p>
+                <p class="mb-1"><strong>Destinatario:</strong> {{ encomenda.destinatario }}</p>
+                <p class="mb-1"><strong>Postagem:</strong> {{ encomenda.data_envio|date:"d/m/Y H:i" }}</p>
+                <p class="mb-0">
+                    <strong>Status atual:</strong>
+                    <span class="badge text-bg-primary">{{ encomenda.get_status_display }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-4">Historico de movimentacoes</h2>
+                {% if movimentacoes %}
+                    <div class="d-grid gap-4">
+                        {% for item in movimentacoes %}
+                            <div class="timeline-item">
+                                <h3 class="h6 mb-1">{{ item.status }}</h3>
+                                <p class="mb-1 text-muted">{{ item.local }}</p>
+                                <small class="text-secondary">{{ item.data|date:"d/m/Y H:i" }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">Nenhuma movimentacao registrada para esta encomenda.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

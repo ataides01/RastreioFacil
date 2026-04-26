@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}RastreioFácil | Entrar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Acesso ao painel</h1>
+                <form method="post" class="d-grid gap-3">
+                    {% csrf_token %}
+                    <div>
+                        <label class="form-label" for="id_username">Usuario</label>
+                        <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="form-control">
+                    </div>
+                    <div>
+                        <label class="form-label" for="id_password">Senha</label>
+                        <input type="password" name="password" autocomplete="current-password" required id="id_password" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

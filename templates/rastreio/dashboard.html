@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}RastreioFácil | Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h3 mb-0">Dashboard</h1>
+    <div class="d-flex gap-2">
+        <a href="{% url 'criar_encomenda' %}" class="btn btn-primary">+ Nova encomenda</a>
+        <a href="{% url 'adicionar_movimentacao' %}" class="btn btn-outline-primary">+ Movimentacao</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for encomenda in encomendas %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6">{{ encomenda.codigo_rastreio }}</h2>
+                    <p class="mb-1"><strong>Destinatario:</strong> {{ encomenda.destinatario }}</p>
+                    <p class="mb-1"><strong>Descricao:</strong> {{ encomenda.descricao }}</p>
+                    <p class="mb-3">
+                        <span class="badge text-bg-info">{{ encomenda.get_status_display }}</span>
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'resultado_rastreio' encomenda.codigo_rastreio %}" class="btn btn-sm btn-outline-secondary">Ver rastreio</a>
+                        <a href="{% url 'adicionar_movimentacao_encomenda' encomenda.id %}" class="btn btn-sm btn-outline-primary">Adicionar mov.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Nenhuma encomenda cadastrada ainda.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
