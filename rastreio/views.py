@@ -33,6 +33,16 @@ class UsuarioLoginView(LoginView):
     template_name = "rastreio/login.html"
     redirect_authenticated_user = True
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["username"].widget.attrs.update(
+            {"class": "form-control", "placeholder": "Digite seu usuario"}
+        )
+        form.fields["password"].widget.attrs.update(
+            {"class": "form-control", "placeholder": "Digite sua senha"}
+        )
+        return form
+
 
 class UsuarioLogoutView(LogoutView):
     next_page = "home"
